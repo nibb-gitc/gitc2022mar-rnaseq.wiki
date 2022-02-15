@@ -25,7 +25,7 @@
 
 トレーニングコースでのほとんどの操作はUNIX環境のコマンドラインで行います。UNIXのコマンドライン操作に慣れ、基本的なコマンドは把握しておいて下さい。トレーニングコース準備編のUNIX入門を全て把握する事が理想ではありますが、短期間で完全にマスターする事は困難です。本コース受講に際しては、最低限以下の内容までは把握して臨んでください。
 
-* [UNIX基本コマンド（コーステキスト）]()
+* [UNIX基本コマンド（コーステキスト）](https://github.com/nibb-unix/gitc202202-unix/blob/main/textbook/1_unix.pdf)
 （Web上で開くよりもダウンロードを推奨）
 
 1. UNIXの階層型ディレクトリの構造を理解する。（上記テキスト p.7-10上に該当）
@@ -49,8 +49,8 @@ less, cat, head, tail, wc, grep
 * [問題資料](https://github.com/nibb-gitc/gitc2022mar-rnaseq/blob/main/documents/homework_ngs2021.pdf)
 
 * 参考資料
-    + [NGS基本データフォーマット（2022 冬 NGS解析入門コーステキスト）]()
-    + [クオリティコントロールとNGS基本ツール（2022 冬 NGS解析入門コーステキスト）]()
+    + [NGS基本データフォーマット（2022 冬 NGS解析入門コーステキスト）](https://github.com/nibb-unix/gitc202202-unix/blob/main/textbook/4_format.pdf)
+    + [クオリティコントロールとNGS基本ツール（2022 冬 NGS解析入門コーステキスト）](https://github.com/nibb-unix/gitc202202-unix/blob/main/textbook/5_ngs.pdf)
 
 ## IGV に関する宿題
 
