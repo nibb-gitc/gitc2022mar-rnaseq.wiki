@@ -22,13 +22,27 @@
 
 ## 講義内で使用する解析用ソフトウェア
 * コースで使う解析ソフトウェアをお手持ちの端末にインストールしてください。
-  * R
+  * IGV 
+    * http://software.broadinstitute.org/software/igv/
+  * R　
     * https://www.r-project.org/
-  * FastQC　
-    * https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+    * 追加のパッケージとして 
+      * dendextend
+      * gplots
+      * ggnewscale
+      * ggridges
+      * ggupset<br>
+    * Bioconductorのパッケージとして (https://bioconductor.org/install/ を参照)
+      * edgeR
+      * topGO
+      * org.Mm.eg.db
+      * org.Sc.sgd.db
+      * AnnotationHub
+      * clusterProfiler<br>
+      が必要です。それぞれ関連するパッケージも含めてインストールしてください。
   * 表計算ソフトウェア（必須ではありません）
     * データの閲覧にのみ使用します。
-    * Excel, Numbers, LibreOffice, OpenOffice Calc など何を使用しても構いません。
+    * Excel, OpenOffice Calc, Numbers など何を使用しても構いません。
 
 ## リモートログイン・シェル環境の構築
 * コースの実習では、Amazon Web Services(AWS)の計算サーバにログインしてUNIXを実行します。そのための環境をお手持ちの端末に準備ください。
