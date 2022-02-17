@@ -61,7 +61,7 @@ git clone https://github.com/TransDecoder/TransDecoder
 
 8. [BUSCO](https://busco.ezlab.org/) をインストール　**4GBほどの空き容量が必要です**
 
-* [[BUSCO マニュアルインストール|BUSCO Manual installation]] 非常に時間がかかります
+* [[BUSCO マニュアルインストール|BUSCO Manual installation]] を参考にトライしてみてください（非常に時間がかかります）
 
 
 9. eggnog-mapper のインストール　**50GBの空き容量が必要です。**
