@@ -56,15 +56,7 @@ git clone https://github.com/TransDecoder/TransDecoder
 (cd TransDecoder)
 ```
 
-### 聴講生の方へ：
-* 以降のソフトのインストールはオプションとします
-
-8. [BUSCO](https://busco.ezlab.org/) をインストール　**4GBほどの空き容量が必要です**
-
-* [[BUSCO マニュアルインストール|BUSCO Manual installation]] を参考にトライしてみてください（非常に時間がかかります）
-
-
-9. eggnog-mapper のインストール　**50GBの空き容量が必要です。**
+### 聴講生の方へ： 以降のソフトのインストールはオプションとします
 
 * brew で python3 と pip3 がインストールされているか確認、Python 3.9.2、pip 21.0.2... 等と出ればOK（ここでは ```/usr/local/bin``` のパスが重要、Macにプリインストールされているものや、conda で呼び出される python3 ではなく brew によって入ったものを使う）
 
@@ -73,13 +65,44 @@ git clone https://github.com/TransDecoder/TransDecoder
 /usr/local/bin/pip3 -V
 ```
 
-10. もしなかったら、Homebrew を用いて python3系をインストール、再度バージョンを確認
+8. もしなかったら、Homebrew を用いて python3系をインストール、再度バージョンを確認
 
 ```
 brew install python3
 /usr/local/bin/python3 -V
 /usr/local/bin/pip3 -V
 ```
+
+
+9. [BUSCO](https://busco.ezlab.org/) をインストール　**4GBほどの空き容量が必要です**
+
+* brew の pip3 で、必要なpythonのライブラリをインストール
+```
+/usr/local/bin/pip3 install pandas
+/usr/local/bin/pip3 install biopython
+/usr/local/bin/pip3 install sepp
+```
+
+* Augustus, Prodigal, HMMER インストール
+```
+brew install augustus
+brew install prodigal
+brew install hmmer
+```
+
+* BUSCO インストール
+```
+cd
+git clone https://gitlab.com/ezlab/busco.git
+cd busco/
+/usr/local/bin/python3 setup.py install
+```
+
+上記まで終えた状態で、```~/busco/bin/busco``` が busco コマンドとなる
+
+
+10. [eggnog-mapper](http://eggnog-mapper.embl.de/)  のインストール　**50GBの空き容量が必要です。**
+
 
 11. brew の pip3 で eggnog-mapper をインストール（依存関係にある numpy, biopython, psutil も自動でインストールされます）
 ```
