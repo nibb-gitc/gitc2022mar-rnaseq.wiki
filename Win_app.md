@@ -94,6 +94,8 @@ git clone https://github.com/TransDecoder/TransDecoder
 tar zxvf sratoolkit.3.0.0-ubuntu64.tar.gz
 ```
 
+### 聴講生の方へ： 以降のソフトのインストールはオプションとします
+
 11. [BUSCO](https://busco.ezlab.org/) をインストール　**4GBの空き容量が必要です**
 
 * 先にAugustusのインストール
@@ -122,9 +124,6 @@ python3 setup.py install
 
 * 上記まで完了した状態で、```~/busco/bin/busco``` が buscoのアプリケーションです
 
-
-### 聴講生の方へ：
-* 以降のソフトのインストールはオプションとします
 
 14. eggnog-mapper のインストール　**50GBの空き容量が必要です。**
 * pip3 をインストール
