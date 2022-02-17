@@ -94,39 +94,29 @@ git clone https://github.com/TransDecoder/TransDecoder
 tar zxvf sratoolkit.3.0.0-ubuntu64.tar.gz
 ```
 
-11. miniconda を利用して [BUSCO](https://busco.ezlab.org/) をインストール　**4GBの空き容量が必要です**
-    * Minicondaは、Pythonの環境構築パッケージである Anacondaの縮小版です。必要最低限の物がパッケージされています
-    * [Anaconda](https://ja.wikipedia.org/wiki/Anaconda_(Python%E3%83%87%E3%82%A3%E3%82%B9%E3%83%88%E3%83%AA%E3%83%93%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3))　(Wikipedia) 
-    * [Miniconda](https://docs.conda.io/en/latest/miniconda.html)（本家）
+11. [BUSCO](https://busco.ezlab.org/) をインストール　**4GBの空き容量が必要です**
 
-* 作業ディレクトリ miniconda を作成し、その中で作業します。
-```
-mkdir miniconda
-cd miniconda
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-bash Miniconda3-latest-Linux-x86_64.sh
-　（インストール、問いかけにはすべてyesをタイプしてEnterキーを押す）
-```
-* ホームディレクトリのminiconda3/bin 内 ```~/miniconda3/bin``` にインストールされます。
-```
-~/miniconda3/bin/conda init `basename ${SHELL}`
-~/miniconda3/bin/conda config --set auto_activate_base false
+* 先にAugustusのインストール
 
-（ここでUbutuを再起動するとcondaへのパスが設定されている）
-
-conda activate base
+```
+sudo apt install augustus augustus-data augustus-doc
 ```
 
-12. conda環境が起動した状態（プロンプト前に (base) と出ている状態）でBUSCOをインストールします。この作業には時間がかかります（30分〜）。
+* BUSCOに必要なpythonライブラリをインストール
+
 ```
-conda install -c bioconda -c conda-forge busco=5.2.2
+sudo apt install python3-pip
+pip3 install pandas
+pip3 install biopython
+pip3 install sepp
 ```
 
-13. インストールが終了したら、conda を終了しておきます。BUSCOを利用する時に再度起動します。
+* BUSCO インストール
+
 ```
-conda deactivate　（終了）
-conda activate base　（起動）
-busco
+git clone https://gitlab.com/ezlab/busco.git
+cd busco/
+sudo python3 setup.py install
 ```
 
 ### 聴講生の方へ：
