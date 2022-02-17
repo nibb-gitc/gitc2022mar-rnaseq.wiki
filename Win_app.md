@@ -106,18 +106,22 @@ sudo apt install augustus augustus-data augustus-doc
 
 ```
 sudo apt install python3-pip
-pip3 install pandas
-pip3 install biopython
-pip3 install sepp
+sudo pip3 install pandas
+sudo pip3 install biopython
+sudo pip3 install sepp
 ```
 
 * BUSCO インストール
 
 ```
+cd
 git clone https://gitlab.com/ezlab/busco.git
 cd busco/
-sudo python3 setup.py install
+python3 setup.py install
 ```
+
+* 上記まで完了した状態で、```~/busco/bin/busco``` が buscoのアプリケーションです
+
 
 ### 聴講生の方へ：
 * 以降のソフトのインストールはオプションとします
