@@ -15,26 +15,12 @@
 brew install augustus
 ```
 
-* /bin/bash の場合、```~/.bash_profile```
-* /bin/zsh の場合、```~/.zshrc``` に、下記の2行を書き足す
-```
-export PATH="~/Augustus/bin:~/Augustus/scripts:$PATH"
-export AUGUSTUS_CONFIG_PATH="~/Augustus/config/"
-```
 
 #### pythonのライブラリをインストール
 ```
 pip3 install pandas
 pip3 install biopython
 pip3 install sepp
-```
-
-#### metaeuk インストール
-
-[ここ](https://mmseqs.com/metaeuk/)　から、metaeuk-osx-universal.tar.gz をダウンロードして解凍、以下は metaeuk がホームディレクトリにあるものとし、```/usr/local/bin``` にシンボリックリンクを置いてパスを通す
-
-```
-sudo ln -s ~/metaeuk/bin/metaeuk /usr/local/bin/metaeuk
 ```
 
 #### Prodigal インストール
@@ -51,6 +37,6 @@ brew install hmmer
 ```
 git clone https://gitlab.com/ezlab/busco.git
 cd busco/
-sudo python3 setup.py install
+python3 setup.py install
 ```
 
