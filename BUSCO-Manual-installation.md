@@ -10,27 +10,11 @@
 
 ↑ ということだし、長丁場なので無理にインストールする必要はない。もちろんDockerにチャレンジいただいてもOK
 
-#### Augustusに必要なもののインストール
-```
-brew install boost
-brew install mysql
-brew install mysql++
-brew install gsl
-brew install lp_solve
-brew install bamtools
-brew install suite-sparse
-```
-
 #### Augustusインストール
 ```
-cd
-git clone https://github.com/Gaius-Augustus/Augustus.git
-cd Augustus
-make augustus
-export PATH="~/Augustus/bin:~/Augustus/scripts:$PATH"
-export AUGUSTUS_CONFIG_PATH="~/Augustus/config/"
-echo ${SHELL}
+brew install augustus
 ```
+
 * /bin/bash の場合、```~/.bash_profile```
 * /bin/zsh の場合、```~/.zshrc``` に、下記の2行を書き足す
 ```
