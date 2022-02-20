@@ -40,7 +40,14 @@ brewでhisat2をインストールした際正常に動作しないことがあ�
 その場合はFAQのページを参考に対応をお願いします。 <br>
 FAQ: https://github.com/nibb-gitc/gitc2022mar-rnaseq/wiki/FAQ
 
-5. [stringtie](https://github.com/gpertea/stringtie) から、```prepDE.py``` および ```prepDE.py3``` をダウンロードしておく
+5. [stringtie](https://github.com/gpertea/stringtie) から、Raw ボタンを使って ```prepDE.py``` および ```prepDE.py3``` をダウンロードしておく。
+または、
+```
+curl http://ccb.jhu.edu/software/stringtie/dl/prepDE.py -O
+curl http://ccb.jhu.edu/software/stringtie/dl/prepDE.py3 -O
+```
+で保存
+
 
 6. [gffread](https://github.com/gpertea/gffread) を ```git``` および ```make``` コマンドでインストール
 * 同じ gffread ディレクトリ内にインストールされます
