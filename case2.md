@@ -79,8 +79,20 @@ $ hisat2 -p 4 --dta -x genome -1 2D2L_rep3_R1.fastq -2 2D2L_rep3_R2.fastq -S 2D2
 *-p は使うCPU coreを指定するオプション。使用するコンピュータのスペックに合わせて。
 
 ## Inspect Results
+hisat2実行時にmappning stats情報が出力されるが、
+以下のオプションを付けると指定するファイル名のファイルとして出力出来る。
+これは後述のmultiqcで、さらにまとめたreportを得ることが出来る。
+---
+$ hisat2 -p 4 --dta --new-summary --summary-file $OUT.summary -x genome -1 2D_rep1_R1.fastq -2 2D_rep1_R2.fastq -S 2D_rep1.sam
+---
 
-hisat2実行時にmapping rateがレポートされる。これは記録しておくとよい。
+## Hisat2 stats
+$multiqc -d .
+で、カレントディレクトリーにあるstatsファイルを認識して集計したhtmlファイルが得られる。
+qui環境なら閲覧可能。
+今回のAWS環境ではログインの際にssh -XY とする必要がある。
+
+
 
 ## Convert SAM to BAM
 
@@ -125,14 +137,14 @@ IGV で可視化。
 
 
 ## Counting with StringTie
-
+ここでは-eは付けず、-Gで指定したgtfファイルに記載の遺伝子モデルと共に、新規な遺伝子の発見も目指す。
 ```
-$ stringtie -e -p 4 -G genes.gtf -o stringtie_count/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
-$ stringtie -e -p 4 -G genes.gtf -o stringtie_count/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
-$ stringtie -e -p 4 -G genes.gtf -o stringtie_count/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
-$ stringtie -e -p 4 -G genes.gtf -o stringtie_count/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
-$ stringtie -e -p 4 -G genes.gtf -o stringtie_count/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
-$ stringtie -e -p 4 -G genes.gtf -o stringtie_count/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
 ```
 
 less コマンドstringtie_count/2D2L_rep2/2D2L_rep2.gtf 等gtfの中身を確認しておく。
