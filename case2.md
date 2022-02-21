@@ -82,11 +82,9 @@ $ hisat2 -p 4 --dta -x genome -1 2D2L_rep3_R1.fastq -2 2D2L_rep3_R2.fastq -S 2D2
 
 hisat2実行時にmappning stats情報が出力されるが、以下のオプションを付けると指定するファイル名のファイルとして出力出来る。
 これは後述のmultiqcで、さらにまとめたreportを得ることが出来る。
-
----
+```
 $ hisat2 -p 4 --dta --new-summary --summary-file $OUT.summary -x genome -1 2D_rep1_R1.fastq -2 2D_rep1_R2.fastq -S 2D_rep1.sam
----
-
+```
 ## Hisat2 stats
 $multiqc -d .
 で、カレントディレクトリーにあるstatsファイルを認識して集計したhtmlファイルが得られる。
