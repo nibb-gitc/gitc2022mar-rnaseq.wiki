@@ -80,6 +80,7 @@ $ hisat2 -p 4 --dta -x genome -1 2D2L_rep3_R1.fastq -2 2D2L_rep3_R2.fastq -S 2D2
 
 ## Inspect Results
 
+
 hisat2実行時にmappning stats情報が出力されるが、以下のオプションを付けると指定するファイル名のファイルとして出力出来る。
 これは後述のmultiqcで、さらにまとめたreportを得ることが出来る。
 ---
