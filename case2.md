@@ -80,11 +80,13 @@ $ hisat2 -p 4 --dta -x genome -1 2D2L_rep3_R1.fastq -2 2D2L_rep3_R2.fastq -S 2D2
 
 ### Inspect Results
 
-hisat2実行時にmappning stats情報が出力されるが、以下のオプションを付けると指定するファイル名のファイルとして出力出来る。
+hisat2実行時にmappning stats情報が出力される。
+以下のオプションを付けると指定するファイル名のファイルとして出力出来る。
 これは後述のmultiqcで、さらにまとめたreportを得ることが出来る。
 ```
 $ hisat2 -p 4 --dta --new-summary --summary-file $OUT.summary -x genome -1 2D_rep1_R1.fastq -2 2D_rep1_R2.fastq -S 2D_rep1.sam
 ```
+
 ## Hisat2 stats
 $multiqc -d .
 で、カレントディレクトリーにあるstatsファイルを認識して集計したhtmlファイルが得られる。
@@ -135,7 +137,7 @@ IGV で可視化。
 
 
 
-## Counting with StringTie
+## Transcript assembly and quantification with StringTie
 ここでは-eは付けず、-Gで指定したgtfファイルに記載の遺伝子モデルと共に、新規な遺伝子の発見も目指す。
 ```
 $ stringtie -p 4 -G genes.gtf -o stringtie_count/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
@@ -147,6 +149,31 @@ $ stringtie -p 4 -G genes.gtf -o stringtie_count/2D2L_rep3/2D2L_rep3.gtf 2D2L_re
 ```
 
 less コマンドstringtie_count/2D2L_rep2/2D2L_rep2.gtf 等gtfの中身を確認しておく。
+
+出力されたgtfファイルのリストを作成
+sample.list
+---
+2D_rep1_genome.gtf
+2D_rep2_genome.gtf
+2D_rep3_genome.gtf
+2D2L_rep1_genome.gtf
+2D2L_rep2_genome.gtf
+2D2L_rep3_genome.gtf
+---
+
+元のgene.gtfファイルに新規に見出されたgtfがmergeされたgtfファイルが出力される。
+---
+stringtie --merge -p 8 -G genes.gtf -o stringtie_merged.gtf sample.list
+---
+この新しいgtfファイルに記載されたmodelに、今度は-eを付加してカウントさせる。、
+```
+$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
+```
 
 
 ## Build count matrix
@@ -201,12 +228,6 @@ AT2G05070   5.396477  9.093835  2.557098e-77  8.592362e-74
 > tmp <- topTags(de.2D.vs.2D2L, n=nrow(de.2D.vs.2D2L))
 > write.table(tmp$table, "de.2D.vs.2D2L.txt", sep="\t", quote=F)
 ```
-
-## 発展問題
-
-### Q: How many genes are deferentially expressed?
-
-### Q: Scatter plot やMA plotを書いてみよう
 
 
 
