@@ -46,8 +46,10 @@
 
 ## リモートログイン・シェル環境の構築
 * コースの実習では、Amazon Web Services(AWS)の計算サーバにログインしてUNIXを実行します。そのための環境をお手持ちの端末に準備ください。
+* **2月に開催したNGS解析入門に受講生として参加された方でうまくssh接続できない方は[Slack]の[連絡事項]を必ずご確認ください。**
   * MacOS
     * OS標準の"ターミナル.app"を使用します。以下の[ドキュメント](https://github.com/nibb-gitc/gitc2022mar-rnaseq/blob/main/documents/terminal.pdf) を参考にして、Command Line Tools のインストールまでを終えておいて下さい。
+
   * Windows10
     * Windows Subsystem for Linux および Windows Terminal を使用します。以下の[ドキュメント](https://github.com/nibb-gitc/gitc2022mar-rnaseq/blob/main/documents/WSL.pdf)を参考にして、Windows Terminal までのインストールを終えておいて下さい。
 
