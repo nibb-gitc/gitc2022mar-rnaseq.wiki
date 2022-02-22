@@ -80,19 +80,20 @@ $ hisat2 -p 4 --dta -x genome -1 2D2L_rep3_R1.fastq -2 2D2L_rep3_R2.fastq -S 2D2
 
 ### Inspect Results
 
-hisat2実行時にmappning stats情報が出力される。
-以下のオプションを付けると指定するファイル名のファイルとして出力出来る。
-これは後述のmultiqcで、さらにまとめたreportを得ることが出来る。
+hisat2実行時にmappning stats情報がreportされる。これは記録しておくとよい。
+また、以下のオプションを付けると指定するファイル名のファイルとしてmappning stats情報が出力できる。
+ここから後述のmultiqcで、さらにまとめたreportを得ることもできる。
 ```
 $ hisat2 -p 4 --dta --new-summary --summary-file $OUT.summary -x genome -1 2D_rep1_R1.fastq -2 2D_rep1_R2.fastq -S 2D_rep1.sam
 ```
 
-## Hisat2 stats
+## Hisat2 stats (参考）
+```
 $multiqc -d .
-で、カレントディレクトリーにあるstatsファイルを認識して集計したhtmlファイルが得られる。
-qui環境なら閲覧可能。
+```
+で、カレントディレクトリーにあるstatsファイルを認識し、集計したhtmlファイルが得られる。
+gui環境なら閲覧可能。
 今回のAWS環境ではログインの際にssh -XY とする必要がある。
-
 
 
 ## Convert SAM to BAM
@@ -152,20 +153,21 @@ less コマンドstringtie_count/2D2L_rep2/2D2L_rep2.gtf 等gtfの中身を確�
 
 出力されたgtfファイルのリストを作成
 sample.list
----
-2D_rep1_genome.gtf
-2D_rep2_genome.gtf
-2D_rep3_genome.gtf
-2D2L_rep1_genome.gtf
-2D2L_rep2_genome.gtf
-2D2L_rep3_genome.gtf
----
+```
+stringtie_count/2D_rep1/2D_rep1.gtf
+stringtie_count/2D_rep2/2D_rep2.gtf
+stringtie_count/2D_rep3/2D_rep3.gtf
+stringtie_count/2D2L_rep1/2D2L_rep1.gtf
+stringtie_count/2D2L_rep2/2D2L_rep2.gtf
+stringtie_count/2D2L_rep3/2D2L_rep3.gtf
+```
 
 元のgene.gtfファイルに新規に見出されたgtfがmergeされたgtfファイルが出力される。
----
+```
 stringtie --merge -p 8 -G genes.gtf -o stringtie_merged.gtf sample.list
----
-この新しいgtfファイルに記載されたmodelに、今度は-eを付加してカウントさせる。、
+```
+
+この新しいgtfファイルに記載されたmodelに、今度は-eを付加してカウントさせる。
 ```
 $ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
 $ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
@@ -174,7 +176,6 @@ $ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D2L_rep1/2D2L_re
 $ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
 $ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
 ```
-
 
 ## Build count matrix
 
