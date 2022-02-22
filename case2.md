@@ -31,7 +31,7 @@ Software
 * stringtie (installed)
 * samtools (installed)
 * edgeR (installed)
-
+* multiqc (installed)
 
 ## Setup
 ### Setup environment
