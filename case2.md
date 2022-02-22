@@ -2,7 +2,7 @@
 
 アラビドプシス(Arabidopsis thaliana)のRNA-seqを行った。ライブラリは2D sample (2days dark conditionで生育させた黄色芽生え)と2D2L sample (その後さらに2days light conditionで生育させた緑化芽生え）でそれぞれsampling duplicateを３つ用意した。シーケンスはpaired-end（インサートの両端を読む）で76bpシークエンスしたものを事前にpre-processing (cutadapt処理済)している。
 
-これらのdataを用いて、HISAT2 -> StringTie -> edgeR のパイプラインで DEG (differential expressed genes)を明らかにせよ。
+これらのdataを用いて、HISAT2 -> StringTie -> edgeR のパイプラインで新規トランスクリプトの発見も含めて、DEG (differential expressed genes)を明らかにせよ。
 
 マッピング結果をIGVで可視化し、DEGのを確認せよ。
 
@@ -81,13 +81,16 @@ $ hisat2 -p 4 --dta -x genome -1 2D2L_rep3_R1.fastq -2 2D2L_rep3_R2.fastq -S 2D2
 ### Inspect Results
 
 hisat2実行時にmappning stats情報がreportされる。これは記録しておくとよい。
-また、以下のオプションを付けると指定するファイル名のファイルとしてmappning stats情報が出力できる。
+また、以下の--new-summary --summary-fileのオプションを付けると、指定するファイル名のmappning stats情報が出力できる。
 ここから後述のmultiqcで、さらにまとめたreportを得ることもできる。
+
 ```
 $ hisat2 -p 4 --dta --new-summary --summary-file $OUT.summary -x genome -1 2D_rep1_R1.fastq -2 2D_rep1_R2.fastq -S 2D_rep1.sam
 ```
 
-## Hisat2 stats (参考）
+## Hisat2 stats summarize (参考）
+https://multiqc.info/docs/#hisat2
+
 ```
 $multiqc -d .
 ```
@@ -141,12 +144,12 @@ IGV で可視化。
 ## Transcript assembly and quantification with StringTie
 ここでは-eは付けず、-Gで指定したgtfファイルに記載の遺伝子モデルと共に、新規な遺伝子の発見も目指す。
 ```
-$ stringtie -p 4 -G genes.gtf -o stringtie_count/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
+$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
 ```
 
 less コマンドstringtie_count/2D2L_rep2/2D2L_rep2.gtf 等gtfの中身を確認しておく。
@@ -154,27 +157,69 @@ less コマンドstringtie_count/2D2L_rep2/2D2L_rep2.gtf 等gtfの中身を確�
 出力されたgtfファイルのリストを作成
 sample.list
 ```
-stringtie_count/2D_rep1/2D_rep1.gtf
-stringtie_count/2D_rep2/2D_rep2.gtf
-stringtie_count/2D_rep3/2D_rep3.gtf
-stringtie_count/2D2L_rep1/2D2L_rep1.gtf
-stringtie_count/2D2L_rep2/2D2L_rep2.gtf
-stringtie_count/2D2L_rep3/2D2L_rep3.gtf
+stringtie_count_no_e/2D_rep1/2D_rep1.gtf
+stringtie_count_no_e/2D_rep2/2D_rep2.gtf
+stringtie_count_no_e/2D_rep3/2D_rep3.gtf
+stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf
+stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf
+stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf
 ```
 
 元のgene.gtfファイルに新規に見出されたgtfがmergeされたgtfファイルが出力される。
+
 ```
-stringtie --merge -p 8 -G genes.gtf -o stringtie_merged.gtf sample.list
+stringtie --merge -p 8 -G genes.gtf -o stringtie_merged_no_e.gtf sample.list
+
+```
+## Inspect new anntation
+
+gffcompareを使って、stringtie mergeによって追加されたgtf情報を確認
+
+```
+gffcompare -r genes.gtf -o merged stringtie_merged_no_e.gtf
+```
+merged.statsを見る、以下新規に242のexonが見出されている。
+```
+# gffcompare v0.12.2 | Command line was:
+#gffcompare -r genes.gtf -o merged stringtie_merged_no_e.gtf
+#
+
+#= Summary for dataset: stringtie_merged_no_e.gtf 
+#     Query mRNAs :   44153 in   33326 loci  (32651 multi-exon transcripts)
+#            (7136 multi-transcript loci, ~1.3 transcripts per locus)
+# Reference mRNAs :   41611 in   33350 loci  (30130 multi-exon)
+# Super-loci w/ reference transcripts:    33285
+#-----------------| Sensitivity | Precision  |
+        Base level:   100.0     |    99.5    |
+        Exon level:    99.6     |    97.5    |
+      Intron level:   100.0     |    99.1    |
+Intron chain level:   100.0     |    92.3    |
+  Transcript level:    99.9     |    94.1    |
+       Locus level:    99.9     |    99.8    |
+
+     Matching intron chains:   30127
+       Matching transcripts:   41567
+              Matching loci:   33329
+
+          Missed exons:       0/169268	(  0.0%)
+           Novel exons:     242/171904	(  0.1%)
+        Missed introns:       0/127896	(  0.0%)
+         Novel introns:     249/129068	(  0.2%)
+           Missed loci:       0/33350	(  0.0%)
+            Novel loci:      41/33326	(  0.1%)
+
+ Total union super-loci across all input datasets: 33326 
+44153 out of 44153 consensus transcripts written in merged.annotated.gtf (0 discarded as redundant)
 ```
 
-この新しいgtfファイルに記載されたmodelに、今度は-eを付加してカウントさせる。
+再度、この新しいgtfファイルをrefとして、今度は-eを付加してカウントさせる。
 ```
-$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
+$ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count_e/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
 ```
 
 ## Build count matrix
@@ -182,9 +227,9 @@ $ stringtie -p 4 -e -G stringtie_merged.gtf -o stringtie_count/2D2L_rep3/2D2L_re
 prepDE.pyあるいはprepDE.py3 を使う。(stringtie開発者がedgeR / DEseq2用に提供)
 
 ```
-$ python2 prepDE.py -i stringtie_count
+$ python2 prepDE.py -i stringtie_count_e
 あるいは
-$ prepDE.py3 -i stringtie_count
+$ prepDE.py3 -i stringtie_count_e
 ```
 今回のシステムはどちらにも対応させているが、python2を利用の場合は前者、python3の場合は後者となる。
 
@@ -197,13 +242,13 @@ less コマンドで確認
 ```R
 > dat <- read.csv("gene_count_matrix.csv", row.names=1)
 > head(dat)
-          X2D2L_rep1 X2D2L_rep2 X2D2L_rep3 X2D_rep1 X2D_rep2 X2D_rep3
-AT4G22890        296        204        204       20       22       17
-AT1G38440          0          0          0        0        0        0
-AT3G27910          0          0          0        0        0        0
-AT1G06620          3          0          6        0        3        4
-AT5G54067          0          0          0        0        0        0
-AT2G34630         52         13         10        9        0        3
+                  X2D2L_rep1 X2D2L_rep2 X2D2L_rep3 X2D_rep1 X2D_rep2 X2D_rep3
+MSTRG.2|ARV1               8          8          4        5        0       19
+AT1G01060|LHY              3          3          0        0        0        4
+MSTRG.3|AT1G01070         11          8          4        0        0        0
+MSTRG.5|AT1G01080         36         53         55       65       27       26
+MSTRG.5                   44          6          3        3       14       32
+MSTRG.8|DCL1              36         18         22       24       42       18
 
 group <- c(rep("2D2L", 3), rep("2D", 3))
 D <- DGEList(dat, group=group)
@@ -213,18 +258,18 @@ D <- estimateTagwiseDisp(D)
 
 > de.2D.vs.2D2L <- exactTest(D, pair=c("2D", "2D2L"))
 > topTags(de.2D.vs.2D2L)
-Comparison of groups:  2D2L-2D
-               logFC    logCPM        PValue           FDR
-AT2G34430  10.407862 10.708836 2.722476e-110 9.148063e-106
-AT5G54190 -12.947382  9.462160 7.242338e-103  1.216785e-98
-AT3G01500   4.707974 11.032867  9.737231e-98  1.090635e-93
-AT2G38530  -5.485669 11.601129  1.773318e-97  1.489675e-93
-AT5G54770   6.869227 10.780624  3.379061e-91  2.270864e-87
-AT3G21720  -6.540733 11.652207  7.167374e-88  4.013968e-84
-AT3G54890   5.097595 11.400061  2.520161e-86  1.209749e-82
-AT1G73120 -11.504585  8.026029  3.565484e-80  1.497592e-76
-AT4G14130  -6.562635  9.461145  3.723257e-79  1.390099e-75
-AT2G05070   5.396477  9.093835  2.557098e-77  8.592362e-74
+Comparison of groups:  2D2L-2D 
+                          logFC    logCPM       PValue          FDR
+MSTRG.4912|LHB1B1     10.407166 10.491209 1.288111e-73 4.601260e-69
+MSTRG.13068|PORA     -12.881118  9.202268 1.543515e-66 2.756795e-62
+MSTRG.13098|THI1       6.924792 10.560450 1.170642e-58 1.393884e-54
+MSTRG.7063|ICL        -6.483232 11.395384 9.352667e-58 8.352166e-54
+MSTRG.5148|LTP2       -5.448306 11.335602 7.281788e-55 5.202255e-51
+MSTRG.9098|XTR7       -6.244796  9.205542 1.659497e-54 9.879813e-51
+MSTRG.1627|AB165       7.882415 10.408156 2.462288e-53 1.256506e-49
+MSTRG.3153|AT1G73120 -11.423544  7.753387 1.662672e-51 7.424040e-48
+MSTRG.8049|LHCA1       5.247199 11.266802 2.447644e-51 9.714700e-48
+MSTRG.4914|LHCB1.5     5.449095 12.254466 2.004980e-43 7.161990e-40
 
 > tmp <- topTags(de.2D.vs.2D2L, n=nrow(de.2D.vs.2D2L))
 > write.table(tmp$table, "de.2D.vs.2D2L.txt", sep="\t", quote=F)
