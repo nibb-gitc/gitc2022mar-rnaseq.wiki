@@ -88,6 +88,8 @@ hisat2実行時にmappning stats情報がreportされる。これは記録して
 $ hisat2 -p 4 --dta --new-summary --summary-file $OUT.summary -x genome -1 2D_rep1_R1.fastq -2 2D_rep1_R2.fastq -S 2D_rep1.sam
 ```
 
+
+
 ## Hisat2 stats summarize (参考）
 https://multiqc.info/docs/#hisat2
 
