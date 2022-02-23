@@ -6,7 +6,7 @@
 * [[ex202]] -- IGVによる可視化（特別編SARS-CoV-2） [Shigenobu] _確認中_
 
 ### RNA-seq基礎 3
-* [[ex301]] -- data import and visualization [shige] _確認中_
+* [[ex301]] -- data import and visualization [shige]
 * [[ex302]] -- MA plot [shige] _確認中_
 * [[ex303]] -- Volcano plot [shige] _確認中_
 
