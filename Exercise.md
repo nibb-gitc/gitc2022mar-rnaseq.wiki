@@ -18,8 +18,8 @@
 
 ### 多変量解析
 * [[ex601]] -- 階層クラスタリング [Sato]
-* [[ex602]] -- MDSによる可視化　 [Sato] _確認中_
-* [[ex603]] -- k-means法による次元圧縮　 [Sato] _確認中_
+* [[ex602]] -- MDSによる可視化　 [Sato] 
+* [[ex603]] -- k-means法による次元圧縮　 [Sato] 
 
 ### RNA-seq解析パイプライン _de_ _novo_ 7
 * [[ex701]] -- Trinity _de_ _novo_ assembly [shige] _確認中_
