@@ -125,6 +125,9 @@ $ salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i At
 ```
 $ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1 -p 2 -r D1_R1.fastq
 ```
+
+注）引数の「D1_R1.fastq」はファイルの存在するパスを指定するか、当該ファイルをカレントディレクトリにコピー（もしくはシンボリックリンク）する必要がある。
+
 outputs => salmon_out_D1/
 
 quant.sf が結果ファイル。中身を確認しておきましょう。
