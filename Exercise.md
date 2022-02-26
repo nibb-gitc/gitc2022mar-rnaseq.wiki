@@ -22,7 +22,7 @@
 * [[ex603]] -- k-means法による次元圧縮　 [Sato] 
 
 ### RNA-seq解析パイプライン _de_ _novo_ 7
-* [[ex701]] -- Trinity _de_ _novo_ assembly [shige] _確認中_
+* [[ex701]] -- Trinity _de_ _novo_ assembly [shige] _確認中_ (TrinityStatsの件のみ)
 * [[ex702]] -- BUSCO 練習 [shige] _確認中_
 * [[ex703]] -- BUSCO によるtranscritomeの評価 [shige] _確認中_
 
