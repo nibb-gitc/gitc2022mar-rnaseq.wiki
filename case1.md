@@ -206,7 +206,7 @@ ruby merge_salmon_quant.rb salmon_out_D1 salmon_out_D2 salmon_out_D3 salmon_out_
 
 [from your computer]
 ```
-$ scp USERNAME@bias5.nibb.ac.jp:case1/salmon_quant.txt ./
+$ scp courset1@bias.nibb-gitc.link:case1/salmon_quant.txt ./
 ```
 
 ```R
@@ -359,6 +359,10 @@ plotMDS(D)
 ```
 
 ## Revision History
+
+### 2022-2-26
+
+* minor update. salmon v1.7.0
 
 ### 2021-9-11
 
