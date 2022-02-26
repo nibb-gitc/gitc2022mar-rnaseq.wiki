@@ -11,7 +11,7 @@
 * [[ex303]] -- Volcano plot [shige]
 
 ### RNA-seq解析パイプライン transcript-based (4) and genome-based (5) pipeline
-* [[ex401]] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon [shige] _確認中_
+* [[ex401]] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon [shige] 
 * [[ex402]] -- edgeR: Differential expression analysis (classic) [shige] _確認中_
 * [[ex403]] -- [advanced] edgeR (linear model) [shige] _確認中_
 * [[ex501]] -- Genome-based RNA-seq pipeline (mapping and counting) [Yamaguchi] _確認中_
