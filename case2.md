@@ -23,7 +23,7 @@ Reference
 
 * genome sequence: genome.fa
 * gene annotation: genes.gtf
-
+* gene annotation: genes_except_chr5.gtf
 
 Software
 
