@@ -99,6 +99,7 @@ https://multiqc.info/docs/#hisat2
 gui環境なら閲覧可能(今回のAWS環境ではログインの際にssh -XY とする必要がある)。
 ![](https://github.com/nibb-gitc/gitc2022mar-rnaseq/blob/main/WSB000001.JPG)
 
+
 ## Convert SAM to BAM
 
 ```
