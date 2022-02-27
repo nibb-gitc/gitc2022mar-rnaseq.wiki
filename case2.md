@@ -91,15 +91,15 @@ $ hisat2 -p 4 --dta --new-summary --summary-file 2D_rep1.summary -x genome -1 2D
 
 
 ### Hisat2 stats summarize (参考）
+multiqcを利用すると以下のような便利なことが可能である。
 https://multiqc.info/docs/#hisat2
 
 ```
 $multiqc -d .
 ```
 で、カレントディレクトリーにあるstatsファイルを認識し、集計したhtmlファイルが得られる。
-gui環境なら閲覧可能。
-今回のAWS環境ではログインの際にssh -XY とする必要がある。
-
+gui環境なら閲覧可能(今回のAWS環境ではログインの際にssh -XY とする必要がある)。
+![](https://github.com/nibb-gitc/gitc2022mar-rnaseq/blob/main/WSB000001.JPG)
 
 ## Convert SAM to BAM
 
