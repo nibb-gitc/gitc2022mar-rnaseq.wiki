@@ -90,7 +90,7 @@ $ hisat2 -p 4 --dta --new-summary --summary-file 2D_rep1.summary -x genome -1 2D
 
 
 
-## Hisat2 stats summarize (参考）
+### Hisat2 stats summarize (参考）
 https://multiqc.info/docs/#hisat2
 
 ```
