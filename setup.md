@@ -27,6 +27,7 @@
   * R　
     * https://www.r-project.org/
     * 追加のパッケージとして 
+      * coop
       * dendextend
       * gplots
       * ggnewscale
