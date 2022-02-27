@@ -88,16 +88,14 @@ hisat2実行時にmappning stats情報がreportされる。これは記録して
 $ hisat2 -p 4 --dta --new-summary --summary-file 2D_rep1.summary -x genome -1 2D_rep1_R1.fastq -2 2D_rep1_R2.fastq -S 2D_rep1.sam
 ```
 
-
-
 ### Hisat2 stats summarize (参考）
-multiqcを利用すると以下のような便利なことが可能である。
-https://multiqc.info/docs/#hisat2
+multiqcを利用すると以下が可能である。
 
 ```
 $multiqc -d .
 ```
-で、カレントディレクトリーにあるstatsファイルを認識し、集計したhtmlファイルが得られる。
+で、カレントディレクトリーにあるstats情報を認識し、集計したhtmlファイル等が得られる。
+https://multiqc.info/docs/#hisat2
 gui環境なら閲覧可能(今回のAWS環境ではログインの際にssh -XY とする必要がある)。
 ![](https://github.com/nibb-gitc/gitc2022mar-rnaseq/blob/main/WSB000001.JPG)
 
