@@ -258,15 +258,16 @@ less コマンドで確認
 
 ## DEG test using edgeR
 ```R
-> dat <- read.csv("gene_count_matrix.csv", row.names=1)
+> library(edgeR)
+> dat <- read.csv("gene_count_matrix.csv",row.names=1)
 > head(dat)
-                  X2D2L_rep1 X2D2L_rep2 X2D2L_rep3 X2D_rep1 X2D_rep2 X2D_rep3
-MSTRG.2|ARV1               8          8          4        5        0       19
-AT1G01060|LHY              3          3          0        0        0        4
-MSTRG.3|AT1G01070         11          8          4        0        0        0
-MSTRG.5|AT1G01080         36         53         55       65       27       26
-MSTRG.5                   44          6          3        3       14       32
-MSTRG.8|DCL1              36         18         22       24       42       18
+                    X2D2L_rep1 X2D2L_rep2 X2D2L_rep3 X2D_rep1 X2D_rep2 X2D_rep3
+MSTRG.1|ARV1                 8          8          4        5        0       19
+AT1G01060|LHY                3          3          0        0        0        4
+AT1G01070|AT1G01070         11          9          4        0        0        0
+MSTRG.6|DCL1                36         18         22       24       42       18
+MSTRG.6|MIR838A              0          0          1        0        0        0
+MSTRG.7|AtPPa1              67         70         54       45       33       25
 
 group <- c(rep("2D2L", 3), rep("2D", 3))
 D <- DGEList(dat, group=group)
@@ -277,17 +278,17 @@ D <- estimateTagwiseDisp(D)
 > de.2D.vs.2D2L <- exactTest(D, pair=c("2D", "2D2L"))
 > topTags(de.2D.vs.2D2L)
 Comparison of groups:  2D2L-2D 
-                          logFC    logCPM       PValue          FDR
-MSTRG.4912|LHB1B1     10.407166 10.491209 1.288111e-73 4.601260e-69
-MSTRG.13068|PORA     -12.881118  9.202268 1.543515e-66 2.756795e-62
-MSTRG.13098|THI1       6.924792 10.560450 1.170642e-58 1.393884e-54
-MSTRG.7063|ICL        -6.483232 11.395384 9.352667e-58 8.352166e-54
-MSTRG.5148|LTP2       -5.448306 11.335602 7.281788e-55 5.202255e-51
-MSTRG.9098|XTR7       -6.244796  9.205542 1.659497e-54 9.879813e-51
-MSTRG.1627|AB165       7.882415 10.408156 2.462288e-53 1.256506e-49
-MSTRG.3153|AT1G73120 -11.423544  7.753387 1.662672e-51 7.424040e-48
-MSTRG.8049|LHCA1       5.247199 11.266802 2.447644e-51 9.714700e-48
-MSTRG.4914|LHCB1.5     5.449095 12.254466 2.004980e-43 7.161990e-40
+                        logFC    logCPM       PValue          FDR
+MSTRG.6096|LHB1B1   10.403846 10.606981 1.797278e-71 6.416821e-67
+MSTRG.16054|PORA   -12.884845  9.322153 2.861336e-65 5.107913e-61
+MSTRG.4846|AGT1     13.052784  9.491300 2.999409e-63 3.569597e-59
+MSTRG.1971|AB165     8.280229 10.313082 7.898897e-62 7.050358e-58
+MSTRG.16091|THI1     6.920644 10.675690 6.906838e-57 4.931897e-53
+MSTRG.1364|ATLFNR2  12.134788  8.578639 6.279815e-56 3.294726e-52
+MSTRG.8665|ICL      -6.486209 11.514574 6.459705e-56 3.294726e-52
+MSTRG.11196|XTR7    -6.249156  9.324708 4.418952e-53 1.972123e-49
+MSTRG.6393|LTP2     -5.451952 11.454657 5.350753e-53 2.122644e-49
+MSTRG.9927|LHCA1     5.237290 11.382122 2.425320e-50 8.659121e-47
 
 > tmp <- topTags(de.2D.vs.2D2L, n=nrow(de.2D.vs.2D2L))
 > write.table(tmp$table, "de.2D.vs.2D2L.txt", sep="\t", quote=F)
