@@ -23,7 +23,7 @@ Reference
 
 * genome sequence: genome.fa
 * gene annotation: genes.gtf
-* gene annotation: genes_except_chr5.gtf
+* gene annotation: genes_except_chr5.gtf (genes.gtfからchr5上の情報を除いたもの)
 
 Software
 
@@ -47,6 +47,9 @@ $ cd case2
 
 ''less'' などのコマンドで、 2D_rep1_R1.fastq の内容を確認する。
 
+qualityを確認するなら以下も有効な情報が得られる。
+seqkit stats -a *.fastq
+
 注）Pre-processing済みであることが分かる。
 
 
@@ -56,14 +59,14 @@ $ cd case2
 ### Build hisat2 index from reference genome
 
 ```
-hisat2-build genome.fa genome
+hisat2-build ../genome.fa genome
 ```
 
 ### Run hisat2
 
 
 ```
-$ hisat2 -p 4 --dta -x genome -1 2D_rep1_R1.fastq -2 2D_rep1_R2.fastq -S 2D_rep1.sam
+$ hisat2 -p 4 --dta -x genome -1 ../2D_rep1_R1.fastq -2 ../2D_rep1_R2.fastq -S 2D_rep1.sam
 ```
 
 他の５つも同様に。
@@ -82,7 +85,7 @@ $ hisat2 -p 4 --dta -x genome -1 2D2L_rep3_R1.fastq -2 2D2L_rep3_R2.fastq -S 2D2
 
 hisat2実行時にmappning stats情報がreportされる。これは記録しておくとよい。
 また、以下の--new-summary --summary-fileのオプションを付けると、指定するファイル名のmappning stats情報が出力できる。
-ここから後述のmultiqcで、さらにまとめたreportを得ることもできる。
+ここから後述のmultiqcで、さらにまとめたreportを得ることができる。
 
 ```
 $ hisat2 -p 4 --dta --new-summary --summary-file 2D_rep1.summary -x genome -1 2D_rep1_R1.fastq -2 2D_rep1_R2.fastq -S 2D_rep1.sam
@@ -146,12 +149,12 @@ IGV で可視化。
 ## Transcript assembly and quantification with StringTie
 ここでは-eは付けず、-Gで指定したgtfファイルに記載の遺伝子モデルと共に、新規な遺伝子の発見も目指す。
 ```
-$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
-$ stringtie -p 4 -G genes.gtf -o stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
+$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
+$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
+$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
+$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
+$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
+$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
 ```
 
 less コマンドstringtie_count/2D2L_rep2/2D2L_rep2.gtf 等gtfの中身を確認しておく。
@@ -166,11 +169,23 @@ stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf
 stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf
 stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf
 ```
+ここではcommand user interfaceで以下の流れで作製
+```
+emacs sample.list
+stringtie_count_no_e/2D_rep1/2D_rep1.gtf
+stringtie_count_no_e/2D_rep2/2D_rep2.gtf
+stringtie_count_no_e/2D_rep3/2D_rep3.gtf
+stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf
+stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf
+stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf
+C-x C-c　←ctrlキーを押しながらxおよびc
+y ←で確認
+```
 
 元のgene.gtfファイルに新規に見出されたgtfがmergeされたgtfファイルが出力される。
 
 ```
-stringtie --merge -p 8 -G genes.gtf -o stringtie_merged_no_e.gtf sample.list
+stringtie --merge -p 4 -G genes.gtf -o stringtie_merged_no_e.gtf sample.list
 
 ```
 ## Inspect new anntation
@@ -178,42 +193,43 @@ stringtie --merge -p 8 -G genes.gtf -o stringtie_merged_no_e.gtf sample.list
 gffcompareを使って、stringtie mergeによって追加されたgtf情報を確認
 
 ```
-gffcompare -r genes.gtf -o merged stringtie_merged_no_e.gtf
+gffcompare -r ../genes.gtf -o merged stringtie_merged_no_e.gtf
 ```
-merged.statsを見る、以下新規に242のexonが見出されている。
+merged.statsを見る、以下新規に229のexonが見出されている。
 ```
-# gffcompare v0.12.2 | Command line was:
-#gffcompare -r genes.gtf -o merged stringtie_merged_no_e.gtf
+# gffcompare v0.12.6 | Command line was:
+#gffcompare -r ../genes.gtf -o merged stringtie_merged_no_e.gtf
 #
 
 #= Summary for dataset: stringtie_merged_no_e.gtf 
-#     Query mRNAs :   44153 in   33326 loci  (32651 multi-exon transcripts)
-#            (7136 multi-transcript loci, ~1.3 transcripts per locus)
+#     Query mRNAs :   44126 in   33311 loci  (32630 multi-exon transcripts)
+#            (7113 multi-transcript loci, ~1.3 transcripts per locus)
 # Reference mRNAs :   41611 in   33350 loci  (30130 multi-exon)
-# Super-loci w/ reference transcripts:    33285
+# Super-loci w/ reference transcripts:    33274
 #-----------------| Sensitivity | Precision  |
         Base level:   100.0     |    99.5    |
         Exon level:    99.6     |    97.5    |
       Intron level:   100.0     |    99.1    |
 Intron chain level:   100.0     |    92.3    |
-  Transcript level:    99.9     |    94.1    |
+  Transcript level:    99.9     |    94.2    |
        Locus level:    99.9     |    99.8    |
 
      Matching intron chains:   30127
-       Matching transcripts:   41567
-              Matching loci:   33329
+       Matching transcripts:   41551
+              Matching loci:   33321
 
-          Missed exons:       0/169268	(  0.0%)
-           Novel exons:     242/171904	(  0.1%)
-        Missed introns:       0/127896	(  0.0%)
-         Novel introns:     249/129068	(  0.2%)
-           Missed loci:       0/33350	(  0.0%)
-            Novel loci:      41/33326	(  0.1%)
+          Missed exons:       0/169268  (  0.0%)
+           Novel exons:     229/171803  (  0.1%)
+        Missed introns:       0/127896  (  0.0%)
+         Novel introns:     232/129089  (  0.2%)
+           Missed loci:       0/33350   (  0.0%)
+            Novel loci:      37/33311   (  0.1%)
 
- Total union super-loci across all input datasets: 33326 
-44153 out of 44153 consensus transcripts written in merged.annotated.gtf (0 discarded as redundant)
+ Total union super-loci across all input datasets: 33311 
+44126 out of 44126 consensus transcripts written in merged.annotated.gtf (0 discarded as redundant)
 ```
 
+## Transcript quantification with StringTie
 再度、この新しいgtfファイルをrefとして、今度は-eを付加してカウントさせる。
 ```
 $ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
