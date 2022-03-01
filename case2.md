@@ -99,7 +99,10 @@ $multiqc -d .
 ```
 で、カレントディレクトリーにあるstats情報を認識し、集計したhtmlファイル等が得られる。
 https://multiqc.info/docs/#hisat2
-gui環境なら閲覧可能(今回のAWS環境ではログインの際にssh -XY とする必要がある)。
+awsからファイルを自分の手元にコピーするには、自分の手元のマシンから、以下
+```
+scp courset1@bias.nibb-gitc.link:~/gitc/data0/KY/genome_base/case2/*.html .
+```
 
 ![](https://github.com/nibb-gitc/gitc2022mar-rnaseq/blob/main/WSB000001.JPG)
 
