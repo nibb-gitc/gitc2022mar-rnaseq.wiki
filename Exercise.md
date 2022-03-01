@@ -16,7 +16,7 @@
 * [[ex403]] -- [advanced] edgeR (linear model) [shige]
 * [[ex501]] -- Genome-based RNA-seq pipeline (mapping and counting) [Yamaguchi]
 
-### 多変量解析
+### 多変量解析 6
 * [[ex601]] -- 階層クラスタリング [Sato]
 * [[ex602]] -- MDSによる可視化　 [Sato] 
 * [[ex603]] -- k-means法による次元圧縮　 [Sato] 
@@ -24,9 +24,9 @@
 ### RNA-seq解析パイプライン _de_ _novo_ 7
 * [[ex701]] -- Trinity _de_ _novo_ assembly [shige] 
 * [[ex702]] -- BUSCO 練習 [shige] 
-* [[ex703]] -- BUSCO によるtranscritomeの評価 [shige] _確認中_ (内容確認済み、本番環境要確認)
+* [[ex703]] -- BUSCO によるtranscritomeの評価 [shige]
 
-### アノテーションやGene Ontology解析
+### アノテーションやGene Ontology解析 8
 * [[ex801]] -- Annotation using similarity based methods [uchiyama]
 * [[ex802]] -- GO enrichment analysis (with public annotation) [uchiyama]
 * [[ex803]] -- GO enrichment analysis (with user annotation) [uchiyama]
