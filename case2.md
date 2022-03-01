@@ -102,8 +102,10 @@ https://multiqc.info/docs/#hisat2
 
 awsからファイルを自分の手元にコピーするには、自分の手元のマシンから、以下
 ```
-scp courset1@bias.nibb-gitc.link:~/gitc/data0/KY/genome_base/case2/*.html .
+scp course**@bias.nibb-gitc.link:~/gitc/data0/KY/genome_base/case2/*.html .
 ```
+**は受講者それぞれの番号
+
 
 ![](https://github.com/nibb-gitc/gitc2022mar-rnaseq/blob/main/WSB000001.JPG)
 
