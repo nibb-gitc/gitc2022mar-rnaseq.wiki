@@ -205,9 +205,14 @@ ruby merge_salmon_quant.rb salmon_out_D1 salmon_out_D2 salmon_out_D3 salmon_out_
 以下、R環境で。Rはローカル環境で実行するので、bias5上で得られた、salmon_quant.txt　ファイルをscpでローカルにコピーする必要がある。
 
 [from your computer]
+
+UNIX環境
+
 ```
-$ scp courset1@bias.nibb-gitc.link:case1/salmon_quant.txt ./
+$ scp courseXX@bias.nibb-gitc.link:case1/salmon_quant.txt ./
 ```
+
+R環境
 
 ```R
 > library(edgeR)
@@ -318,8 +323,9 @@ AT3G61470.1  3.334841 10.807586 2.192110e-161 6.649889e-158
 AT1G61520.1  3.409539 11.105621 3.520442e-151 9.611511e-148
 ```
 
+dump DE analysis result
+
 ```R
-# dump DE analysis result
 > de.sorted <- topTags(de, n=nrow(de$table))
 > write.table(de.sorted$table, "de.txt", sep="\t", quote=F)
 ```
