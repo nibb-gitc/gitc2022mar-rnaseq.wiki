@@ -5,7 +5,7 @@
 
 ## 講義について
 * [[日程|Program]]
-* [[講義資料|Docs]]
+* [[講義資料|https://github.com/nibb-gitc/gitc2022mar-rnaseq/wiki#%E8%AC%9B%E7%BE%A9%E8%B3%87%E6%96%99]]
 * [[演習問題|Exercise]]
 * [[よくある質問|FAQ]]
 * [[正誤表|Errata]]
