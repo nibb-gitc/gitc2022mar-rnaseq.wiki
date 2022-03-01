@@ -99,6 +99,7 @@ $multiqc -d .
 ```
 で、カレントディレクトリーにあるstats情報を認識し、集計したhtmlファイル等が得られる。
 https://multiqc.info/docs/#hisat2
+
 awsからファイルを自分の手元にコピーするには、自分の手元のマシンから、以下
 ```
 scp courset1@bias.nibb-gitc.link:~/gitc/data0/KY/genome_base/case2/*.html .
