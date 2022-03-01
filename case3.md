@@ -234,6 +234,12 @@ AT5G67440.1	3	2	9	8	9	10	16	15	9
 
 ここからRでの解析。RをローカルPCで解析する場合、salmon.quant.matrix.txt をサーバからコピーしておく。scpを使用。
 
+(例) ユーザー名やファイルのパスは適宜変更すること
+
+```
+scp courseXX@bias.nibb-gitc.link:~/case3/salmon.quant.matrix.txt  ./
+```
+
 Rを起動し、scpのあるディレクトリで作業をする。setwdコマンドなどを使ってワーキングディレクトリを設定する。
 
 [R]
