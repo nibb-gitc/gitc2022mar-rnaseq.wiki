@@ -150,6 +150,6 @@ export EGGNOG_DATA_DIR="${HOME}/eggnog-mapper-data"
 python3 download_eggnog_data.py
 ```
 
-18. InterProScan　**25GBの空き容量が必要です**
+18. InterProScan　**80GBの空き容量が必要です**
 * インストール方法をここでは解説しません。
 * [Installation requirements](https://interproscan-docs.readthedocs.io/en/latest/InstallationRequirements.html) を見て余裕があればインストールしてみてください。
