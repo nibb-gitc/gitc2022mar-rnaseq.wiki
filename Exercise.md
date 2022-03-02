@@ -3,7 +3,7 @@
 ### NGSの基礎 1, 2
 * [[ex101]] -- NGS基礎復習問題集 [Nishide] 
 * [[ex201]] -- IGVによる可視化 [Yamaguchi]
-* [[ex202]] -- IGVによる可視化（特別編SARS-CoV-2） [Shigenobu] _確認中_
+* [[ex202]] -- IGVによる可視化（特別編SARS-CoV-2） [Shigenobu] 
 
 ### RNA-seq基礎 3
 * [[ex301]] -- data import and visualization [shige]
