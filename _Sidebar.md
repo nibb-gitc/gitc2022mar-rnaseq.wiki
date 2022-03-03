@@ -9,6 +9,9 @@
 * [[演習問題|Exercise]]
 * [[よくある質問|FAQ]]
 * [[正誤表|Errata]]
+* 受講後アンケート
+  * [[受講生の方|https://forms.gle/NDkHq4PT27KW8qbd9]]
+  * [[聴講生の方|https://forms.gle/iSuRyzBMojLW27ZbA]]
 
 ## 参考
 * [[GITC NGS解析入門 Wiki|https://github.com/nibb-unix/gitc202202-unix/wiki]]
