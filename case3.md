@@ -297,10 +297,27 @@ plotMDS(dat)
 GLMを用いて、ANOVA-likeな解析を行う。３つの実験条件でいずれかの条件で発現変動のある遺伝子を検出する。
 
 ```R
-design <- model.matrix(~treat)
-dat <- estimateDisp(dat, design)
-fit <- glmFit(dat, design)
-lrt <- glmLRT(fit, coef=2:3)
+> design <- model.matrix(~treat)
+> model.matrix(~treat)
+  (Intercept) treat2D2L treat4D
+1           1         0       0
+2           1         0       0
+3           1         0       0
+4           1         0       1
+5           1         0       1
+6           1         0       1
+7           1         1       0
+8           1         1       0
+9           1         1       0
+attr(,"assign")
+[1] 0 1 1
+attr(,"contrasts")
+attr(,"contrasts")$treat
+[1] "contr.treatment"
+
+> dat <- estimateDisp(dat, design)
+> fit <- glmFit(dat, design)
+> lrt <- glmLRT(fit, coef=2:3)
 ```
 
 計算結果を確認しよう。
